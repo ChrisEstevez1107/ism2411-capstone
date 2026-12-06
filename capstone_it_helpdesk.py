@@ -4,9 +4,10 @@ Author: Christopher Estevez
 Date: 12/06/2026
 
 Business Questions:
-    1. Which ticket types take longest, and which miss their deadline most?
-    2. Which support channel has the happiest clients?
-    3. Which day of the week is busiest, and did anything unusual happen in the fall?
+    1. Which ticket category generates the most revenue?
+    2. Which ticket category has the longest average resolution time?
+    3. Which client size generates the most revenue?
+    4. Which support channel has the most tickets?
 
 AI Usage: 
     Generator for pandas and matplotlib syntax help
