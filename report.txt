@@ -1,0 +1,49 @@
+IT Help Desk Ticket Analysis
+ISM2411 Capstone Project
+Christopher Estevez
+December 6, 2026
+Project Overview:
+      This project sorts a discombobulated IT help desk data set and then analyzes the 
+dataset which contains 5000 raw ticket records. The data set has information like ticket 
+categories, support channels, client sizes, resolution times, billing amounts, and the 
+customer satisfaction. After I cleaned the missing values, inconsistent category names, 
+duplicated records, invalid dates, and impossible resolution times, 4957 ticket record 
+remained to be analyzed. The first question “which ticket category generates the most 
+revenue?” led to the findings that hardware generated the most revenue of $613818.78. 
+This graph showed a steady decrease in revenue across the different categories with the 
+highest to lowest being hardware, software, network, access request, email, printer, 
+password reset, and the lowest being security. Hardware being the highest makes a lot of 
+sense because this category deals with the physical parts receiving support so it is likely 
+more expensive to replace those parts so the companies themselves can charge more 
+money for the services which they are providing to the customers. The second question, 
+“which ticket category has the longest average resolution time?” found in the graph that the 
+longest average resolution time of 29.45 hours was in security which makes sense because 
+companies are going to want good security for their data so ensuring that the proper 
+protection are in place would be important and take a long amount of time. The lowest 
+average time in this group was password reset with an average time of .93 hours which 
+would just involve going and changing the password and the problem would be solved. In 
+my third question “which client size generates the most revenue?”, I found that the small 
+client group resulted in the highest revenue of $938733.52 and the enterprise or large 
+groups resulting in lowest revenue of $426925.80. This is likely because you can have 
+significantly more customers in the small client range than the large client range ultimately 
+generating over double the revenue. The final question, “which support channel has the 
+most tickets?” was on the phone with 1487 users calling by phone. The fewest aside from 
+unknown channels was the portal. This makes sense because over the phone is typically 
+the preferred method of communication for many, it is quick and reliable, whereas for a 
+portal a user would need to login, submit a request, and maybe even wait some time before 
+receiving the help they are looking to get.
+      In conclusion it is important for companies to have well sorted data that they can 
+easily pull information. This is because different parts of the company may want to pull 
+different types of information from the data and if everyone can easily go through the data 
+with it already sorted, they would not only save themselves time but ultimately save the 
+company time as well and time is money so everywhere you can cut down on work is room 
+that the company can make more money.
+    1. Which ticket category generates the most revenue? 
+ 
+    2. Which ticket category has the longest average resolution time? 
+ 
+    3. Which client size generates the most revenue? 
+ 
+    4. Which support channel has the most tickets? 
+ 
+
