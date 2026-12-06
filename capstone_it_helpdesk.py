@@ -66,11 +66,20 @@ df['satisfaction'] = df['satisfaction'].fillna(df['satisfaction'].mean())
 # remove any duplicates
 df = df.drop_duplicates()
 
+# fix category names to be consistent
+df['category'] = df['category'].str.strip().str.title()
+df["category"] = df["category"].replace({
+    "Hard Ware": "Hardware",
+    "Netwrok": "Network"
+})
+
+# round everything to 2 decimal places
+df = df.round(2)
+
 # save cleaned data
 df.to_csv("data/capstone_it_helpdesk_cleaned.csv", index=False)
 
 # Question 1
-print("Question 1:")
 
 revenue_by_category = (
     df.groupby("category")
@@ -86,16 +95,63 @@ revenue_by_category.plot(kind='bar')
 plt.title("Revenue by Ticket Category")
 plt.xlabel("Category")
 plt.ylabel("Revenue ($)")
-plt.tight_layout
+plt.tight_layout()    
 plt.savefig("charts/question1.png")
 plt.show()
 
 # Question 2
-print("Question 2:")
+
 avg_resolution = (
     df.groupby("category")
-    ["resolution time"]
+    ["resolution hours"]
     .mean()
     .sort_values(ascending=False)
 )
 print(avg_resolution)
+
+# chart
+# some resolution hours = 9999 which are impossible, so we will remove those from the chart
+df = df[df["resolution hours"] != 9999]
+
+avg_resolution.plot(kind='bar')
+plt.title("Average Resolution Time by Ticket Category")
+plt.xlabel("Category")
+plt.ylabel("Average Resolution Time (hours)")
+plt.tight_layout()    
+plt.savefig("charts/question2.png")
+plt.show()
+
+# Question 3
+
+client_revenue = (
+    df.groupby("client size")
+    ["billed amount"]
+    .sum()
+    .sort_values(ascending=False)
+)
+print(client_revenue)
+
+# chart
+
+client_revenue.plot(kind='bar')
+plt.title("Revenue by Client")
+plt.xlabel("Client Name")
+plt.ylabel("Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/question3.png")
+plt.show()
+
+
+print(df["category"].value_counts())
+
+# chart 4 channel counts
+channel_counts = df["channel"].value_counts()
+print(channel_counts)
+
+channel_counts.plot(kind='bar')
+plt.title("Ticket Counts by Support Channel")
+plt.xlabel("Support Channel")
+plt.ylabel("Ticket Counts")
+plt.tight_layout()
+plt.savefig("charts/question4.png")
+plt.show()
